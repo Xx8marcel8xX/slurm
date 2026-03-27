@@ -1,0 +1,29 @@
+ClusterName=hpc-cluster
+ControlMachine=head-node
+
+# Slurm user
+SlurmUser=slurm
+
+# State locations
+StateSaveLocation=/var/spool/slurmctld
+SlurmdSpoolDir=/var/spool/slurmd
+
+# Communication
+AuthType=auth/munge
+
+# Scheduling
+SchedulerType=sched/backfill
+SelectType=select/cons_res
+SelectTypeParameters=CR_Core
+
+# Logging
+SlurmctldLogFile=/var/log/slurmctld.log
+SlurmdLogFile=/var/log/slurmd.log
+
+# Nodes definition
+NodeName=head-node NodeAddr=192.168.1.11 CPUs=4 State=UNKNOWN
+NodeName=compute-node-1 NodeAddr=192.168.1.12 CPUs=4 State=UNKNOWN
+NodeName=compute-node-2 NodeAddr=192.168.1.13 CPUs=4 State=UNKNOWN
+
+# Partition (group of nodes)
+PartitionName=debug Nodes=head-node,compute-node-1,compute-node-2 Default=YES MaxTime=INFINITE State=UP
